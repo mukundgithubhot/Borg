@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Please login</title>
+  <style>
+    body {background-color: black; justify-content: center; display: flex;flex-direction: column; align-items: center; height: 100vh;}
+    h1   {color: white; text-align: center; font-size: 300%; text-decoration: none; font-family: segoe ui;}
+    h3   {color: white; text-align: center; font-size: 300%; text-decoration: none; font-family: segoe ui;}
+    p    {color: white; text-align: center; font-size: 300%; font-family: segoe ui;}
+    a    {color: white; text-align: center; font-size: 300%; text-decoration: none; font-family: segoe ui;}
+    label {color: white; text-align: center; font-family: segoe ui;font-size: 300%;}
+    input[type="password"] {
+      padding: 10px;
+      font-size: 32px;
+      margin-top: 10px;
+      border-radius: 5px;
+      height: 32px;
+      border: none;
+    }
+    button {
+      padding: 10px 20px;
+      font-size: 32px;
+      margin-top: 10px;
+      border-radius: 5px;
+      background-color: white;
+      color: black;
+      border: none;
+      cursor: pointer;
+    }
+    /* Hide the secret content by default */
+    #secret-text {
+      display: none;
+      margin-top: 15px;
+      padding: 10px;
+      background-color:black;
+      border-left: 4px solid white;
+    }
+    #error-msg {
+      color: red;
+      display: none;
+    }
+  </style>
+</head>
+<body>
+    <div id="entry">
+    <!--<label for="pwd">Enter Password:</label>-->
+    <input type="password" id="pwd" placeholder="Password">
+    <button onclick="checkPassword()">Submit</button>
+    </div>
+    
+    <p id="error-msg">Incorrect password. Please try again.</p>
+
+    <!-- Hidden Text -->
+    
+
+    <script>
+        function simpleHash(str) {
+          let hash = 0;
+          for (let i = 0; i < str.length; i++) {
+            hash = (Math.imul(31, hash) + str.charCodeAt(i)) | 0;
+          }
+          return hash;
+        }
+        function checkPassword() {
+          const enteredPassword = document.getElementById("pwd").value.toLowerCase().replaceAll(' ', '');
+          const correctPassword = "ebepndtvmuciaszl";
+          const correcthash = -1122194395
+          const output = "";
+          var codes = [];
+          for (let i = 0; i < correctPassword.length; i++) {
+            codes.push((correctPassword.charCodeAt(i)-97-(enteredPassword.charCodeAt(i%enteredPassword.length)-97)+26  ) % 26 + 97);
+          }
+          const result = String.fromCharCode(...codes);
+          console.log(simpleHash(result));
+          if (simpleHash(result) === correcthash) {
+            //document.getElementById("secret-text").style.display = "block";
+            document.getElementById("error-msg").style.display = "none";
+            document.getElementById("entry").style.display = "none";
+            const card = document.createElement('div');
+            card.className = 'card';
+            
+            const title = document.createElement('h3');
+            title.textContent = 'Correct Password';
+
+            const tist = document.createElement('p');
+            var codes = [];
+            for (let i = 0; i < output.length; i++) {
+              codes.push((output.charCodeAt(i)-97-(enteredPassword.charCodeAt(i%enteredPassword.length)-97)+26  ) % 26 + 97);
+            }
+            tist.textContent = String.fromCharCode(...codes);
+
+            card.append(title,tist);
+            document.body.appendChild(card);
+          } else {
+            document.getElementById("error-msg").style.display = "block";
+            //document.getElementById("secret-text").style.display = "none";
+          }
+        }
+    </script>
+
+</body>
+</html>
